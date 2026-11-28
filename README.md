@@ -6,11 +6,7 @@ functions, callbacks, vtables, syscalls), and get back what happened: return val
 API calls, every branch decision with the operand values behind it, coverage, globals touched,
 output buffers and the field offsets it used inside struct arguments.
 
-```
-Claude Code ──stdio MCP──> idalab server (.venv, Unicorn + Capstone) ──HTTP JSON-RPC + token──> idalab bridge (inside IDA)
-                               │  emulator, hypervisor, tracer, probes          │  IDB primitives on IDA's main thread
-                               └──────── lazy 64 KiB page fetches ─────────────┘
-```
+![idalab architecture](docs/architecture.png)
 
 * **Out-of-process server.** Tools are registered when Claude Code starts, even if IDA isn't
   open yet. The server can restart without touching IDA, and an emulator crash can't take IDA down.
@@ -25,7 +21,7 @@ Claude Code ──stdio MCP──> idalab server (.venv, Unicorn + Capstone) ─
 ## Install
 
 ```powershell
-git clone https://github.com/3komornik/idalab.git; cd idalab
+git clone https://github.com/komornik13/idae.git; cd idae
 uv venv --python 3.11 .venv; uv pip install --python .venv\Scripts\python.exe -e .
 .venv\Scripts\python scripts\install.py            # IDA plugin loader + `claude mcp add --scope user idalab`
 .venv\Scripts\python scripts\install.py --uninstall
@@ -82,6 +78,8 @@ In memory addresses, plain numbers are decimal and `0x…` is hex. You can use I
 `$argN` / `$label` references and `[expr]` dereferences.
 
 ## Emulator internals
+
+![emulation pipeline](docs/pipeline.png)
 
 * **Memory.** Image bytes come lazily from the IDB in 64 KiB chunks, cached per database and
   dropped when the IDB changes. The PE header comes from the input file. Stack and heap are
