@@ -1,0 +1,17 @@
+[project]
+name = "idalab"
+version = "0.1.0"
+description = "MCP server for IDA Pro: static analysis + Unicorn emulation with a hypervisor layer"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["unicorn>=2.1.4,<2.2", "capstone>=5.0.1"]
+
+[project.scripts]
+idalab = "idalab.server:main"
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["idalab", "idalab.emu"]

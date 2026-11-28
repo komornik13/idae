@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+
+# Third-party downloaded crackmes — not ours to redistribute
+tests/crackmes/
+
+# Built test binaries and IDA databases (rebuild with the build.bat scripts)
+*.exe
+*.dll
+*.pdb
+*.obj
+*.exp
+*.lib
+*.ilk
+*.i64
+*.idb
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+
+# idalab runtime state / caches
+*.log
+.idalab/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,155 @@
+{
+  "check_key.exe": {
+    "source": "src/check_key.c",
+    "exports_or_functions": [
+      "main",
+      "rotl8 (static)"
+    ],
+    "ground_truth": {
+      "accepted_key": "Ida_Emu#2026",
+      "rejected_examples": [
+        "Ida_Emu#2025",
+        "short",
+        ""
+      ],
+      "target_table_hex": [
+        "0x26",
+        "0x14",
+        "0x48",
+        "0x60",
+        "0xCC",
+        "0x80",
+        "0xE3",
+        "0xA2",
+        "0x05",
+        "0x53",
+        "0x4A",
+        "0x8C"
+      ]
+    },
+    "native_stdout": "GRANTED\n",
+    "native_exit_code": 0
+  },
+  "vm_mini.exe": {
+    "source": "src/vm_mini.c",
+    "exports_or_functions": [
+      "main"
+    ],
+    "ground_truth": {
+      "result": 3118,
+      "formula": "sum over n=1..20 of (n*n ^ 0x2B)"
+    },
+    "native_stdout": "3118\n",
+    "native_exit_code": 0
+  },
+  "decode_hash.exe": {
+    "source": "src/decode_hash.c",
+    "exports_or_functions": [
+      "main",
+      "lcg_next (static)"
+    ],
+    "ground_truth": {
+      "lcg_seed": "0x1337BEEF",
+      "plaintext": "ida-emu-stage3",
+      "fnv1a_32": "0xBFC4F389",
+      "hash_odd": true,
+      "printed_text": "3egats-ume-adi"
+    },
+    "native_stdout": "fnv=0xBFC4F389\n3egats-ume-adi\n",
+    "native_exit_code": 0
+  },
+  "xorstr.exe": {
+    "source": "src/xorstr.c",
+    "exports_or_functions": [
+      "decrypt_str",
+      "use_string",
+      "main"
+    ],
+    "ground_truth": {
+      "strings": [
+        {
+          "index": 0,
+          "plaintext": "licensed-build-2026",
+          "key": "0x5C",
+          "len": 19,
+          "hash31": "0xCF3DD4CB"
+        },
+        {
+          "index": 1,
+          "plaintext": "api.example.internal",
+          "key": "0x3B",
+          "len": 20,
+          "hash31": "0x72EB4015"
+        },
+        {
+          "index": 2,
+          "plaintext": "FLAG{emulate_the_xor}",
+          "key": "0xA7",
+          "len": 21,
+          "hash31": "0xD87DF0EB"
+        },
+        {
+          "index": 3,
+          "plaintext": "config.dat",
+          "key": "0x19",
+          "len": 10,
+          "hash31": "0x317E7EEB"
+        }
+      ]
+    },
+    "native_stdout": "[0] len=19 hash=CF3DD4CB licensed-build-2026\n[1] len=20 hash=72EB4015 api.example.internal\n[2] len=21 hash=D87DF0EB FLAG{emulate_the_xor}\n[3] len=10 hash=317E7EEB config.dat\n",
+    "native_exit_code": 0
+  },
+  "ntcalls.exe": {
+    "source": "src/ntcalls.c",
+    "exports_or_functions": [
+      "test_unicode_string",
+      "test_crc32",
+      "test_query_basic",
+      "build_syscall_thunk",
+      "main"
+    ],
+    "ground_truth": {
+      "unicode_len": 18,
+      "unicode_max": 20,
+      "literal": "ReverseMe",
+      "crc32_init0": "0xAD45AE2A",
+      "crc32_input_hex": "000102031020304055aaff7e81422418",
+      "basic_info_status": "0x00000000",
+      "page_size": 4096,
+      "environment_dependent": [
+        "direct_syscall status/pagesize: SSN is read from the running ntdll stub, so it varies by Windows build; the returned values (status 0, pagesize 4096) are stable"
+      ]
+    },
+    "native_stdout": "unicode_len=18\nunicode_max=20\ncrc32=0xAD45AE2A\nbasic_info status=0x00000000 pagesize=4096\ndirect_syscall status=0x00000000 pagesize=4096\n",
+    "native_exit_code": 0
+  },
+  "memwrite.exe": {
+    "source": "src/memwrite.c",
+    "exports_or_functions": [
+      "gen_payload",
+      "fnv1a",
+      "write_wpm",
+      "write_ntapi",
+      "build_syscall_thunk",
+      "main"
+    ],
+    "write_apis": [
+      "WriteProcessMemory (kernel32)",
+      "NtWriteVirtualMemory (ntdll export)",
+      "NtWriteVirtualMemory (runtime syscall thunk)"
+    ],
+    "ground_truth": {
+      "payload_len": 64,
+      "payload_hex": "2d763674ec79cfea768e1503fd9e1fffe3754f196def1adeb1e4133f2d7d37f59ceced52f609b32080c2b9acbbd20d75a7ec5fd9261210269b79afc6e3c81745",
+      "payload_fnv1a": "0x4B9D87C8",
+      "all_identical": true,
+      "generator": "xorshift64 seed 0x9E3779B97F4A7C15; byte=x&0xFF; if i%8==0 byte^=(uint8)(sin(i)*127+128)",
+      "environment_dependent": [
+        "sin() results truncated to uint8: deterministic in practice; a different libm could in principle differ on a boundary value"
+      ]
+    },
+    "native_stdout": "payload_fnv=0x4B9D87C8\nwrite1 WriteProcessMemory ok=1 fnv=0x4B9D87C8\nwrite2 NtWriteVirtualMemory(export) ok=1 fnv=0x4B9D87C8\nwrite3 NtWriteVirtualMemory(syscall) ok=1 fnv=0x4B9D87C8\nall_identical=1\n",
+    "native_exit_code": 0
+  }
+}
