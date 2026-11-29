@@ -6,11 +6,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Resvg } from "@resvg/resvg-js";
 import { architecture } from "./architecture";
 import { pipeline } from "./pipeline";
+import { hypervisor } from "./hypervisor";
 
 const OUT = new URL("../../", import.meta.url); // -> idalab/docs/
 const SCALE = 2;
 
-for (const d of [architecture, pipeline]) {
+for (const d of [architecture, pipeline, hypervisor]) {
   const svg = renderToStaticMarkup(React.createElement(d.el));
   const img = new Resvg(svg, {
     fitTo: { mode: "width", value: d.w * SCALE },

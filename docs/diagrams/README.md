@@ -5,12 +5,12 @@ The README diagrams are TypeScript + React components (SVG) rendered to PNG with
 
 ```
 npm install
-npm run gen        # writes ../architecture.png and ../pipeline.png
+npm run gen        # writes ../architecture.png, ../pipeline.png, ../hypervisor.png
 ```
 
 - `src/kit.tsx` — palette, type scale and SVG primitives (`Figure`, `Card`, `Group`, `Pill`,
   `Bullets`, `Wire`/`orth`, `Chip`). Shared verbatim between idalab and notestack.
-- `src/architecture.tsx`, `src/pipeline.tsx` — the diagrams.
+- `src/architecture.tsx`, `src/pipeline.tsx`, `src/hypervisor.tsx` — the diagrams.
 - `src/render.tsx` — renders each component to `docs/<name>.png` at 2x and refuses to
   write a PNG whose size isn't exactly `w*2 x h*2` (guards against rotated output).
 

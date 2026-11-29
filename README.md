@@ -87,6 +87,9 @@ In memory addresses, plain numbers are decimal and `0x…` is hex. You can use I
 * **OS scaffolding.** x64 gets TEB/PEB through GS. x86 gets a flat GDT plus FS→TEB. Also set
   up: TLS slots, KUSER_SHARED_DATA, a process heap, and a fake module table for
   LoadLibrary/GetModuleHandle.
+
+![hypervisor layer](docs/hypervisor.png)
+
 * **Hypervisor layer.** Every IAT slot points at a 16-byte stub. When a stub runs, the call is
   decoded with IDA's prototype: arguments, and strings for `LPCSTR`/`LPCWSTR`/`char*`. It's then
   answered by a user hook, one of ~300 built-in models, or 0 flagged as `unmodeled`.
